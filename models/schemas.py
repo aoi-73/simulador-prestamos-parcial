@@ -3,16 +3,40 @@ from uuid import UUID
 
 class PrestamoSimularRequest(BaseModel):
     """Datos necesarios para simular un prestamo (sin guardar en BD)."""
-    monto:       float = Field(gt=0, le=100000, description="Monto del prestamo en soles")
-    plazo_meses: int   = Field(ge=6,  le=60,    description="Plazo en meses")
-    tasa_anual:  float = Field(gt=0,  le=50,    description="Tasa de interes anual %")
+    monto: float = Field(
+        ge=500,
+        le=300000,
+        description="Monto del prestamo entre S/ 500 y S/ 300,000",
+    )
+    plazo_meses: int = Field(
+        ge=6,
+        le=60,
+        description="Plazo del prestamo entre 6 y 60 meses",
+    )
+    tasa_anual: float = Field(
+        ge=13.35,
+        le=114.13,
+        description="Tasa efectiva anual (TEA) segun tarifario vigente",
+    )
 
 class PrestamoSolicitudRequest(BaseModel):
     """Datos necesarios para solicitar un prestamo (se guarda en BD)."""
     user_id:            UUID
-    monto:              float
-    plazo_meses:        int
-    tasa_anual:         float
+    monto: float = Field(
+        ge=500,
+        le=300000,
+        description="Monto del prestamo entre S/ 500 y S/ 300,000",
+    )
+    plazo_meses: int = Field(
+        ge=6,
+        le=60,
+        description="Plazo del prestamo entre 6 y 60 meses",
+    )
+    tasa_anual: float = Field(
+        ge=13.35,
+        le=114.13,
+        description="Tasa efectiva anual (TEA) segun tarifario vigente",
+    )
     proposito:          str
     ingresos_mensuales: float
 
@@ -25,9 +49,11 @@ class PrestamoSolicitudRequest(BaseModel):
 
 class PrestamoSimularResponse(BaseModel):
     """Resultado de la simulacion que se envia al usuario."""
-    monto:         float
+    monto: float
+    tem_pct: float
     cuota_mensual: float
-    total_pagar:   float
-    total_interes: float
-    plazo_meses:   int
-    tasa_anual:    float
+    total_pagar: float
+    total_intereses: float
+    itf: float
+    plazo_meses: int
+    tasa_anual: float

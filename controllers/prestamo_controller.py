@@ -5,12 +5,12 @@ service = PrestamoService()
 
 class PrestamoController:
     async def simular(self, datos: PrestamoSimularRequest) -> dict:
-        """Solo calcula la cuota, NO guarda en BD."""
+        """Solo coordina la simulacion y delega el calculo al Service."""
         resultado = service.calcular_cuota(datos.monto, datos.plazo_meses, datos.tasa_anual)
         return {"success": True, "data": resultado}
 
     async def solicitar(self, datos: PrestamoSolicitudRequest) -> dict:
-        """Calcula la cuota Y guarda la solicitud en Supabase."""
+        """Coordina la solicitud y deja el recalculo al Service antes de persistir."""
         calculo   = service.calcular_cuota(datos.monto, datos.plazo_meses, datos.tasa_anual)
         solicitud = await service.guardar_solicitud({**datos.dict(), **calculo})
         return {"success": True, "data": solicitud}
