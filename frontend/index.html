@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Prestamo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="page-header">
+            <div class="title-mark">
+                <span class="brand-icon">💳</span>
+                <div>
+                    <h1>Solicitud de Préstamo</h1>
+                    <p>Simula tu cuota y solicita tu crédito en minutos</p>
+                </div>
+            </div>
+            <a class="docs-link" href="/docs" target="_blank" rel="noreferrer">Ver API</a>
+        </header>
+
+        <main class="dashboard">
+            <section class="left-column">
+                <article class="card">
+                    <div class="section-title">
+                        <span class="section-icon">▦</span>
+                        <h2>Simulador de préstamo</h2>
+                    </div>
+
+                    <div class="simulator-head">
+                        <div>
+                            <p class="field-label">Monto del préstamo</p>
+                        </div>
+                        <strong id="amount-display" class="amount-display">S/ 5,000</strong>
+                    </div>
+
+                    <div class="range-wrap">
+                        <input id="monto-range" type="range" min="500" max="300000" step="100" value="5000">
+                        <div class="range-scale">
+                            <span>S/ 500</span>
+                            <span>S/ 300,000</span>
+                        </div>
+                    </div>
+
+                    <form id="simular-form" class="stack-form">
+                        <label>
+                            <span class="field-label">Plazo en meses</span>
+                            <select name="plazo_meses" id="sim-plazo">
+                                <option value="6">6 meses</option>
+                                <option value="12" selected>12 meses</option>
+                                <option value="18">18 meses</option>
+                                <option value="24">24 meses</option>
+                                <option value="36">36 meses</option>
+                                <option value="48">48 meses</option>
+                                <option value="60">60 meses</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span class="field-label">Tasa de interés anual</span>
+                            <select name="tasa_anual" id="sim-tasa">
+                                <option value="13.35">13.35% — Preferencial</option>
+                                <option value="24" selected>24% — Personal estándar</option>
+                                <option value="28">28% — Perfil flexible</option>
+                                <option value="32">32% — Consumo intensivo</option>
+                                <option value="48">48% — Riesgo medio</option>
+                                <option value="72">72% — Riesgo alto</option>
+                            </select>
+                        </label>
+
+                        <input type="hidden" name="monto" id="sim-monto" value="5000">
+
+                        <button class="primary-button" type="submit">Actualizar simulación</button>
+                    </form>
+
+                    <section class="result-card">
+                        <p>Cuota mensual estimada</p>
+                        <strong id="cuota-display">S/ 0.00</strong>
+                        <div class="result-grid">
+                            <div>
+                                <span>Total a pagar</span>
+                                <strong id="total-display">—</strong>
+                            </div>
+                            <div>
+                                <span>Total intereses</span>
+                                <strong id="interes-display">—</strong>
+                            </div>
+                        </div>
+                        <div class="mini-meta">
+                            <span>TEM: <strong id="tem-display">—</strong></span>
+                            <span>ITF: <strong id="itf-display">—</strong></span>
+                        </div>
+                    </section>
+                </article>
+
+                <article class="card">
+                    <div class="section-title">
+                        <span class="section-icon">◔</span>
+                        <h2>Distribución del pago total</h2>
+                    </div>
+
+                    <div class="distribution-panel">
+                        <div id="distribution-chart" class="distribution-chart"></div>
+                        <div class="distribution-legend">
+                            <span><i class="legend-dot capital"></i>Capital</span>
+                            <span><i class="legend-dot interest"></i>Intereses</span>
+                        </div>
+                    </div>
+
+                    <button id="copy-amortization" class="secondary-button" type="button">
+                        Ver / Descargar Tabla de Amortización
+                    </button>
+                </article>
+
+                <article class="card support-card">
+                    <div class="section-title">
+                        <span class="section-icon">◔</span>
+                        <h2>¿Necesitas ayuda?</h2>
+                    </div>
+                    <ul class="support-list">
+                        <li><strong>0800-00-000</strong><span>Línea gratuita (Lun–Vie 8am–8pm)</span></li>
+                        <li><strong>(01) 615-0000</strong><span>Lima y provincias</span></li>
+                        <li><strong>+51 999 000 000</strong><span>WhatsApp (24/7)</span></li>
+                        <li><strong>soporte@mibanco.pe</strong><span>Correo electrónico</span></li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="right-column">
+                <article class="card">
+                    <div class="section-title">
+                        <span class="section-icon">≣</span>
+                        <h2>Formulario de solicitud</h2>
+                    </div>
+
+                    <form id="solicitar-form" class="request-form">
+                        <div class="form-grid two-up">
+                            <label>
+                                <span class="field-label">Monto solicitado</span>
+                                <div class="money-input">
+                                    <span>S/</span>
+                                    <input type="number" name="monto" id="req-monto" min="500" max="300000" step="0.01" required>
+                                </div>
+                            </label>
+                            <label>
+                                <span class="field-label">Plazo</span>
+                                <input type="number" name="plazo_meses" id="req-plazo" min="6" max="60" required>
+                            </label>
+                            <label>
+                                <span class="field-label">Tasa anual</span>
+                                <input type="number" name="tasa_anual" id="req-tasa" min="13.35" max="114.13" step="0.01" required>
+                            </label>
+                            <label>
+                                <span class="field-label">Cuota mensual</span>
+                                <div class="money-input readonly">
+                                    <span>S/</span>
+                                    <input type="text" id="req-cuota" readonly placeholder="Se completa con la simulación">
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="form-grid">
+                            <label>
+                                <span class="field-label">Propósito del préstamo</span>
+                                <select name="proposito" id="req-proposito" required>
+                                    <option value="educacion">Educación</option>
+                                    <option value="consumo">Consumo</option>
+                                    <option value="salud">Salud</option>
+                                    <option value="vivienda">Vivienda</option>
+                                    <option value="negocio">Negocio</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                <span class="field-label">ID de usuario (UUID)</span>
+                                <input type="text" name="user_id" id="req-user-id" placeholder="Ej: 550e8400-e29b-41d4-a716-446655440000" required>
+                            </label>
+
+                            <label class="full-row">
+                                <span class="field-label">Ingresos mensuales (S/)</span>
+                                <div class="money-input">
+                                    <span>S/</span>
+                                    <input type="number" name="ingresos_mensuales" id="req-ingresos" min="0" step="0.01" placeholder="Ej: 3000" required>
+                                </div>
+                            </label>
+                        </div>
+
+                        <label class="terms-row">
+                            <input type="checkbox" id="terms-check" required>
+                            <span>Confirmo que los datos son correctos y acepto los <a href="#">términos y condiciones</a> del préstamo.</span>
+                        </label>
+
+                        <button class="primary-button submit-button" type="submit">Enviar solicitud</button>
+                    </form>
+                </article>
+
+                <article class="card">
+                    <div class="section-title">
+                        <span class="section-icon">☰</span>
+                        <h2>Mis solicitudes</h2>
+                    </div>
+
+                    <div class="toolbar-grid">
+                        <label>
+                            <span class="field-label">Usuario para listar</span>
+                            <input type="text" id="list-user-id" placeholder="UUID del usuario">
+                        </label>
+                        <button id="listar-btn" class="secondary-button" type="button">Cargar solicitudes</button>
+                    </div>
+
+                    <div id="solicitudes-list" class="requests-list empty-list">
+                        Aún no se han cargado solicitudes.
+                    </div>
+
+                    <div class="action-strip">
+                        <form id="detalle-form" class="inline-form">
+                            <input type="text" name="user_id" id="detail-user-id" placeholder="UUID usuario" required>
+                            <input type="text" name="solicitud_id" placeholder="ID solicitud" required>
+                            <button class="ghost-button" type="submit">Ver detalle</button>
+                        </form>
+
+                        <form id="cancelar-form" class="inline-form">
+                            <input type="text" name="solicitud_id" placeholder="ID a cancelar" required>
+                            <button class="danger-button" type="submit">Cancelar</button>
+                        </form>
+                    </div>
+                </article>
+
+                <article class="card console-card">
+                    <div class="section-title">
+                        <span class="section-icon">⋯</span>
+                        <h2>Consola de pruebas</h2>
+                    </div>
+
+                    <div class="console-metrics">
+                        <div class="metric-box">
+                            <span>Último endpoint</span>
+                            <strong id="metric-endpoint">Sin llamadas</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Estado</span>
+                            <strong id="metric-status">Pendiente</strong>
+                        </div>
+                    </div>
+
+                    <div id="summary-grid" class="summary-grid">
+                        <p class="empty-state">Ejecuta una operación para ver los datos clave.</p>
+                    </div>
+
+                    <div class="console-block">
+                        <span class="console-label">Request</span>
+                        <pre id="request-preview">{}</pre>
+                    </div>
+                    <div class="console-block">
+                        <span class="console-label">Response</span>
+                        <pre id="response-preview">La respuesta del backend aparecerá aquí.</pre>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="/assets/app.js" defer></script>
+</body>
+</html>
